@@ -1,0 +1,13 @@
+[
+  { "name": "Celcat", "envName": "CELCAT_URL", "filterUEs": [] },
+  {
+    "name": "Examen",
+    "envName": "EXAMEN_URL",
+    "urlToTest": "https://apogee.u-bordeaux.fr/"
+  },
+  {
+    "name": "Moodle",
+    "envName": "MOODLE_URL",
+    "urlToTest": "https://moodle.u-bordeaux.fr/"
+  }
+]
