@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "sync": "tsx ./src/index.ts"
+    "sync": "tsx --env-file=.env.local ./src/index.ts"
   },
   "dependencies": {
     "ical-generator": "^11.1.4",
