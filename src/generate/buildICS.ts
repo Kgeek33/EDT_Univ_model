@@ -7,6 +7,8 @@ const buildICS = (
   const newICS = ical({ name: "EDT_Université" });
   for (const source of results) {
     for (const [uid, event] of Object.entries(source.events)) {
+      if (event.date.end < Date.now()) continue;
+
       newICS.createEvent({
         id: `${source.name}_${uid}`,
         summary: event.title,
