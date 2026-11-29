@@ -102,7 +102,7 @@ const main = async (): Promise<void> => {
       newChangelogFile += "</p>\n</details>\n\n";
     }
   }
-  newChangelogFile += `${rest.replaceAll("open>", ">")}\n`;
+  newChangelogFile += `${rest.replaceAll("open>", ">")}`;
 
   await writeFile(changelogFile, newChangelogFile);
   await writeFile(
