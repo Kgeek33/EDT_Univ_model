@@ -29,11 +29,16 @@ jobs:
       - name: 💾 Install dependencies
         run: npm ci
 
+      - name: 🌐 Create .env.local from secrets
+        run: |
+          touch .env.local
+          echo 'CELCAT_URL="${{ secrets.CELCAT_URL }}"' >> .env.local
+          echo 'EXAMEN_URL="${{ secrets.EXAMEN_URL }}"' >> .env.local
+          echo 'MOODLE_URL="${{ secrets.MOODLE_URL }}"' >> .env.local
+          echo 'GIST_ID="${{ secrets.GIST_ID }}"' >> .env.local
+          echo 'GIST_TOKEN="${{ secrets.GIST_TOKEN }}"' >> .env.local
+
       - name: ✅ Run Sync EDT
-        env:
-          CELCAT_URL: ${{ secrets.CELCAT_URL }}
-          EXAMEN_URL: ${{ secrets.EXAMEN_URL }}
-          MOODLE_URL: ${{ secrets.MOODLE_URL }}
         run: npm run sync
 
       - name: 📋 Publish new data
